@@ -22,3 +22,7 @@ Ce sont les **coordonnées** qui identifient un projet de façon unique (comme u
 [INFO]    \- com.google.protobuf:protobuf-java:jar:4.26.
 
 On ici une dependance transitive cest a dire que nous avons dit dans notre pom.xml que nous voullons myql mais catte derniere a aussi besoin de protobuf pour sont fonctionnement donc ille telecharge automatiquement.
+
+## 4. Que contient le dossier target après mvn compile ? Pourquoi ne faut-il pas le pousser sur GitHub ? Créez le fichier .gitignore qui l'exclut.
+
+Apres avoir executer `mvn compile` notre programme a compile et a generer des classes qui sont enregistrer dans **target**, donc cette derniere contient les points classe et dautre dossier qui nous sont propres. On ne doit pas pousser les puis .class car il peuveut creer des conflit ou erreur sur github si nous travaillons en equipe donc , je l'est mis dans le .gitignore (**\targer**) pour eviter tout conflit.
