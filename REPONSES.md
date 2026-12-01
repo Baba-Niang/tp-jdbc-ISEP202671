@@ -122,3 +122,23 @@ Avec `solde = solde + 50000`, MySQL fait la lecture et l'ajout **en une seule re
 ### 16. Qu'aurait fait `bonusParType` sans le `WHERE` ?
 
 Sans `WHERE type = 'PRM'`, le bonus aurait été ajouté à **tous** les comptes, pas seulement aux PRM. On l'aurait remarqué dans la valeur renvoyée : `executeUpdate` aurait renvoyé **5** (toutes les lignes de la table) au lieu de **2** (les deux comptes PRM).
+
+## Partie 7 — DELETE
+
+### 17. Différence entre `DELETE FROM compte`, `TRUNCATE TABLE compte` et `DROP TABLE compte` ?
+
+| Commande | Ce qu'elle fait | La table reste ? |
+|---|---|---|
+| `DELETE FROM compte` | supprime les lignes une par une (on peut ajouter un `WHERE` pour en choisir certaines) | oui |
+| `TRUNCATE TABLE compte` | vide **toute** la table d'un coup, plus rapide, sans `WHERE` possible | oui, vide |
+| `DROP TABLE compte` | supprime la table entière : les lignes **et** sa structure (les colonnes) | non |
+
+### 18. Avant un `DELETE` avec un `WHERE` compliqué, quelle requête prudente exécuter d'abord ?
+
+Un `SELECT` avec **le même `WHERE`** :
+
+```sql
+SELECT * FROM compte WHERE solde = 0;
+```
+
+On voit ainsi exactement quelles lignes seront supprimées. Si le résultat est correct, on remplace `SELECT *` par `DELETE`.
