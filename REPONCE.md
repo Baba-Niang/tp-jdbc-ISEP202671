@@ -16,7 +16,7 @@ Ce sont les **coordonnées** qui identifient un projet de façon unique (comme u
 
 **Résultat :**
 
-```text
+```text ```
 [INFO] sn.isep.dbe:isepcash-jdbc:jar:1.0-SNAPSHOT
 [INFO] \- com.mysql:mysql-connector-j:jar:9.1.0:compile
 [INFO]    \- com.google.protobuf:protobuf-java:jar:4.26.
