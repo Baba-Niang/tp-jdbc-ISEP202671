@@ -92,6 +92,11 @@ Le numéro `771234567` existe déjà. Comme `numero` est la **clé primaire**, i
 
 ### 11. Ajouter le titulaire `Ndeye N'Diaye`
 
+```text
+java.sql.SQLSyntaxErrorException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'Diaye', 'STD', 0)' at line 1
+```
+
+
 L'apostrophe de `N'Diaye` ferme la chaîne SQL trop tôt : MySQL lit `'Ndeye N'`, puis tombe sur `Diaye'`, qu'il ne comprend pas. La requête est cassée. C'est aussi une faille, l'**injection SQL**. Les requêtes préparées du prochain TP règlent ce problème.
 
 ## Partie 5 — SELECT
@@ -107,3 +112,13 @@ On cherche par `numero`, qui est la **clé primaire** : il y a au plus **une** l
 ### 14. Pourquoi faire la somme en SQL (`SUM`) plutôt qu'en Java ?
 
 Avec `SUM`, MySQL fait le calcul lui-même et envoie seulement **une ligne par type**. En Java, il faudrait charger **tous** les comptes, les transférer, puis les additionner : c'est plus lent et ça prend plus de mémoire, surtout avec des milliers de comptes. La base de données est faite pour ce genre de calcul.
+
+## Partie 6 — UPDATE
+
+### 15. Pourquoi écrire `solde = solde + 50000` plutôt que lire, ajouter en Java, puis écrire ?
+
+Avec `solde = solde + 50000`, MySQL fait la lecture et l'ajout **en une seule requête**, au même moment. Si on lit le solde en Java, qu'on ajoute, puis qu'on réécrit, il faut deux requêtes : entre les deux, quelqu'un d'autre peut modifier le solde (un autre dépôt par exemple), et son changement serait écrasé. On perdrait de l'argent. C'est aussi plus court et plus rapide.
+
+### 16. Qu'aurait fait `bonusParType` sans le `WHERE` ?
+
+Sans `WHERE type = 'PRM'`, le bonus aurait été ajouté à **tous** les comptes, pas seulement aux PRM. On l'aurait remarqué dans la valeur renvoyée : `executeUpdate` aurait renvoyé **5** (toutes les lignes de la table) au lieu de **2** (les deux comptes PRM).
